@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clear Russian: A1–A2 Interactive Course & Trainers</title>
+  <meta name="description" content="Free, ad-free Russian language course for English speakers (Levels A1–A2) with visual lessons, SRS flashcards, sentence builder, and 1-on-1 lessons with a certified linguist.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/webp" href="icon-512.webp">
+  <meta name="theme-color" content="#1E3A5F">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img src="icon-512.webp" alt="Clear Russian">
+      <div>
+        <div class="brand-title">Clear Russian: A1–A2</div>
+        <div class="brand-sub">Free • Ad-Free • Structured Method</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchTab('course', this)">Course (36)</button>
+      <button class="nav-btn" onclick="switchTab('trainers', this)">Trainers</button>
+      <button class="nav-btn" onclick="switchTab('vocab', this)">Vocabulary</button>
+      <button class="nav-btn" onclick="switchTab('levelcheck', this)">Level Check</button>
+      <button class="nav-btn" onclick="switchTab('tutor', this)">1-on-1 Tutor</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- SECTION 1: COURSE CURRICULUM & LESSON READER -->
+  <section id="sec-course" class="section active">
+    <div id="curriculum-view">
+      <div class="hero-card">
+        <img src="cover-a1-a2.webp" alt="Clear Russian A1-A2" class="hero-img">
+        <div class="hero-content">
+          <span class="badge">100% Free • No Ads • Offline Ready</span>
+          <h1>Master Russian Step by Step (Levels A1–A2)</h1>
+          <p>A calm, structured course designed by a native Russian linguist and educator. Clear grammar tables, stress marks, visual lessons, and interactive practice.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" onclick="openLesson(1)">Start Lesson 1</button>
+            <button class="secondary-btn" onclick="switchTab('levelcheck', document.querySelectorAll('.nav-btn')[3])">Check Your Level</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Your Course Progress</span>
+              <span id="progress-text">0 / 36 Lessons (0%)</span>
+            </div>
+            <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+          </div>
+        </div>
+      </div>
+      <div id="curriculum-list"></div>
+    </div>
+
+    <div id="lesson-reader" style="display:none;"></div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE TRAINERS -->
+  <section id="sec-trainers" class="section">
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="switchTrainer('srs', this)">Smart Flashcards (SRS)</button>
+      <button class="sub-tab" onclick="switchTrainer('builder', this)">Sentence Builder</button>
+      <button class="sub-tab" onclick="switchTrainer('dialogue', this)">Interactive Dialogues</button>
+    </div>
+
+    <div id="tr-srs" class="trainer-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2>Spaced Repetition Flashcards</h2>
+        <select id="srs-filter" class="cloze-select" onchange="initSRS()">
+          <option value="ALL">All Course Vocabulary</option>
+          <option value="A1">Level A1 Only</option>
+          <option value="A2">Level A2 Only</option>
+          <option value="DECK">My Study Deck (Starred)</option>
+        </select>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:6px;">Click the card to reveal the English translation, then rate how well you knew it.</p>
+      <div id="srs-area"></div>
+    </div>
+
+    <div id="tr-builder" class="trainer-card" style="display:none;">
+      <h2>Russian Sentence Builder</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;">Assemble the Russian sentence by clicking the word tiles in the correct order (no Cyrillic keyboard needed).</p>
+      <div id="builder-area"></div>
+    </div>
+
+    <div id="tr-dialogue" class="trainer-card" style="display:none;">
+      <h2>Interactive Cloze Dialogues</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;">Select the grammatically correct word ending or conjunction inside real-life dialogues.</p>
+      <div id="dialogue-area"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: VOCABULARY & PERSONAL STUDY DECK -->
+  <section id="sec-vocab" class="section">
+    <div class="trainer-card">
+      <h2>Course Vocabulary & Personal Study Deck</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">Search words by Russian or English, filter by level, and star difficult words to build your personal Study Deck.</p>
+      <div class="vocab-controls">
+        <input type="text" id="vocab-search" class="search-input" placeholder="Search Russian or English word..." oninput="renderVocab()">
+        <select id="vocab-level" class="cloze-select" onchange="renderVocab()">
+          <option value="ALL">All Levels (A1–A2)</option>
+          <option value="A1">Level A1</option>
+          <option value="A2">Level A2</option>
+          <option value="DECK">★ My Study Deck</option>
+        </select>
+      </div>
+      <div id="vocab-list"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PLACEMENT LEVEL CHECK -->
+  <section id="sec-levelcheck" class="section">
+    <div class="trainer-card">
+      <h2>Russian Placement Check (A1–A2)</h2>
+      <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:16px;">Answer 10 quick questions to find out where to begin in the course — or whether you are ready for advanced B1–C2 tutoring.</p>
+      <div id="placement-area"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 1-ON-1 TUTOR PROFILE -->
+  <section id="sec-tutor" class="section">
+    <div class="tutor-card">
+      <span class="badge">All Levels: A1 Beginner to C2 Mastery</span>
+      <h2>About Your Tutor: Ruslan</h2>
+      <p>Hello! I am a native Russian speaker holding university degrees in <strong>Linguistics, Translation, and Pedagogy</strong>. As an experienced language educator and the author of published books and academic monographs, I created the <strong>Clear Russian</strong> series to make learning Russian calm, transparent, and genuinely accessible.</p>
+      <p style="margin-top:10px;">While these free apps guide you through structured theory, reading, and vocabulary, nothing replaces live conversation and personalized feedback. I offer <strong>individual 1-on-1 Russian lessons</strong> tailored to your pace, goals, and psychological comfort — whether you are taking your very first steps at <strong>A1</strong> or polishing subtle stylistic nuances at <strong>C1–C2</strong>.</p>
+
+      <ul class="credentials-list">
+        <li>Degrees in Linguistics, Translation & Pedagogy</li>
+        <li>Published Author of Books & Monographs</li>
+        <li>1-on-1 Lessons for All Levels (A1 to C2)</li>
+        <li>Calm, Personalized & Goal-Oriented Method</li>
+      </ul>
+
+      <h3 style="color:var(--navy);margin-top:20px;font-size:1.08rem;">Book a Lesson or Ask a Question</h3>
+      <p style="color:var(--text-muted);font-size:0.9rem;">Reach out directly via WhatsApp or Email. Working time zone: <strong>Moscow Time (UTC+3)</strong> — flexible scheduling for students across Europe, Asia, Africa, and Oceania.</p>
+
+      <div class="contact-grid">
+        <div class="contact-box">
+          <a class="contact-btn btn-wa" href="https://wa.me." target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <div class="copy-row">
+            <span>+7 916 754-91-24</span>
+            <button class="copy-btn" onclick="copyText('+79167549124', this)">Copy number</button>
+          </div>
+        </div>
+        <div class="contact-box">
+          <a class="contact-btn btn-email" href="mailto:ruslanhammer9@https://gmail.com">Send an Email</a>
+          <div class="copy-row">
+            <span>ruslanhammer9@gmail.com</span>
+            <button class="copy-btn" onclick="copyText('ruslanhammer9@gmail.com', this)">Copy email</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="data-a1.js"></script>
+<script src="data-a2.js"></script>
+<script src="trainers-data.js"></script>
+<script>
+  const ALL_LESSONS = [...LESSONS_A1, ...LESSONS_A2];
+  let completedLessons = JSON.parse(localStorage.getItem('cr_completed') || '[]');
+  let studyDeck = JSON.parse(localStorage.getItem('cr_deck') || '[]');
+  let srsWeights = JSON.parse(localStorage.getItem('cr_srs') || '{}');
+
+  function switchTab(tabName, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + tabName).classList.add('active');
+    if (btn) btn.classList.add('active');
+    if (tabName === 'course') backToCurriculum();
+    if (tabName === 'trainers') { initSRS(); initBuilder(); initDialogues(); }
+    if (tabName === 'vocab') renderVocab();
+    if (tabName === 'levelcheck') renderPlacement();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress() {
+    const count = completedLessons.length;
+    const total = ALL_LESSONS.length;
+    const pct = Math.round((count / total) * 100);
+    document.getElementById('progress-text').textContent = `${count} / ${total} Lessons (${pct}%)`;
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  function renderCurriculum() {
+    const container = document.getElementById('curriculum-list');
+    container.innerHTML = '';
+    const levels = [
+      { code: 'A1', title: 'Part 1: Level A1 — Beginner (Elementary)' },
+      { code: 'A2', title: 'Part 2: Level A2 — Elementary (Basic)' }
+    ];
+
+    levels.forEach(lvl => {
+      const h2 = document.createElement('h2');
+      h2.className = 'level-header';
+      h2.textContent = lvl.title;
+      container.appendChild(h2);
+
+      const lvlLessons = ALL_LESSONS.filter(l => l.level === lvl.code);
+      const modules = [...new Set(lvlLessons.map(l => l.module))];
+
+      modules.forEach(mod => {
+        const modDiv = document.createElement('div');
+        modDiv.className = 'module-block';
+        modDiv.innerHTML = `<div class="module-title">${mod}</div>`;
+        const grid = document.createElement('div');
+        grid.className = 'lessons-grid';
+
+        lvlLessons.filter(l => l.module === mod).forEach(lesson => {
+          const isDone = completedLessons.includes(lesson.id);
+          const card = document.createElement('div');
+          card.className = 'lesson-card' + (isDone ? ' completed' : '');
+          card.onclick = () => openLesson(lesson.id);
+          card.innerHTML = `
+            <img src="${lesson.image}" alt="${lesson.title}" class="lesson-thumb" loading="lazy">
+            <div class="lesson-card-body">
+              <div class="lesson-meta">
+                <span class="type-tag">${lesson.type}</span>
+                <span>${isDone ? '✓ Completed' : 'Lesson ' + lesson.id}</span>
+              </div>
+              <h3>${lesson.title}</h3>
+              <p>${lesson.summary}</p>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+        modDiv.appendChild(grid);
+        container.appendChild(modDiv);
+      });
+    });
+    updateProgress();
+  }
+
+  function openLesson(id) {
+    const lesson = ALL_LESSONS.find(l => l.id === id);
+    if (!lesson) return;
+    document.getElementById('curriculum-view').style.display = 'none';
+    const reader = document.getElementById('lesson-reader');
+    reader.style.display = 'block';
+
+    const isDone = completedLessons.includes(lesson.id);
+    let quizHtml = '';
+    if (lesson.quiz && lesson.quiz.length) {
+      quizHtml = `<div class="quiz-box"><h3 style="color:var(--navy);margin-bottom:14px;">Quick Knowledge Check</h3>`;
+      lesson.quiz.forEach((qItem, qIdx) => {
+        quizHtml += `<div class="quiz-q"><div class="quiz-q-title">${qItem.q}</div><div class="quiz-options">`;
+        qItem.options.forEach((opt, oIdx) => {
+          quizHtml += `<button class="quiz-opt" onclick="checkQuiz(this, ${qIdx === qIdx ? oIdx === qItem.correct : false}, '${qItem.explain.replace(/'/g, "\\'")}')">${opt}</button>`;
+        });
+        quizHtml += `</div><div class="quiz-explain"></div></div>`;
+      });
+      quizHtml += `</div>`;
+    }
+
+    reader.innerHTML = `
+      <div class="lesson-view">
+        <button class="back-btn" onclick="backToCurriculum()">← Back to All Lessons</button>
+        <div class="lesson-meta"><span class="type-tag">${lesson.level} • ${lesson.type}</span><span>${lesson.module}</span></div>
+        <h1 style="color:var(--navy);font-size:1.45rem;margin-top:6px;">${lesson.title}</h1>
+        <img src="${lesson.image}" alt="${lesson.title}" class="lesson-hero-img">
+        <div class="lesson-body">${lesson.content}</div>
+        ${quizHtml}
+        <div class="tutor-mini-banner">
+          <p><strong>Want live speaking practice on this topic?</strong> Book a personalized 1-on-1 lesson with Ruslan (Levels A1–C2).</p>
+          <button class="secondary-btn" onclick="switchTab('tutor', document.querySelectorAll('.nav-btn')[4])">Contact Tutor</button>
+        </div>
+        <div class="lesson-footer-nav">
+          ${lesson.id > 1 ? `<button class="back-btn" style="margin:0;" onclick="openLesson(${lesson.id - 1})">← Previous</button>` : '<div></div>'}
+          <button id="mark-done-btn" class="primary-btn ${isDone ? 'done' : ''}" onclick="toggleComplete(${lesson.id})">${isDone ? '✓ Lesson Completed' : 'Mark as Completed'}</button>
+          ${lesson.id < ALL_LESSONS.length ? `<button class="primary-btn" onclick="openLesson(${lesson.id + 1})">Next Lesson →</button>` : '<div></div>'}
+        </div>
+      </div>
+    `;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function checkQuiz(btn, isCorrect, explain) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    parent.nextElementSibling.textContent = (isCorrect ? '✓ Correct! ' : '✗ Not quite. ') + explain;
+  }
+
+  function toggleComplete(id) {
+    if (completedLessons.includes(id)) {
+      completedLessons = completedLessons.filter(item => item !== id);
+    } else {
+      completedLessons.push(id);
+    }
+    localStorage.setItem('cr_completed', JSON.stringify(completedLessons));
+    openLesson(id);
+  }
+
+  function backToCurriculum() {
+    document.getElementById('lesson-reader').style.display = 'none';
+    document.getElementById('curriculum-view').style.display = 'block';
+    renderCurriculum();
+  }
+
+  // TRAINERS SWITCHER
+  function switchTrainer(name, btn) {
+    document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['srs', 'builder', 'dialogue'].forEach(t => {
+      document.getElementById('tr-' + t).style.display = (t === name) ? 'block' : 'none';
+    });
+  }
+
+  // 1. SRS FLASHCARDS
+  let currentCard = null;
+  function initSRS() {
+    const filter = document.getElementById('srs-filter').value;
+    let pool = VOCAB_BANK;
+    if (filter === 'A1' || filter === 'A2') pool = VOCAB_BANK.filter(w => w.level === filter);
+    if (filter === 'DECK') pool = VOCAB_BANK.filter(w => studyDeck.includes(w.id));
+
+    const area = document.getElementById('srs-area');
+    if (!pool.length) {
+      area.innerHTML = `<p style="padding:20px;color:var(--text-muted);">Your Study Deck is empty. Go to the <strong>Vocabulary</strong> tab and star words you want to practice!</p>`;
+      return;
+    }
+    // Weighted pick (harder words appear more frequently)
+    let weighted = [];
+    pool.forEach(w => {
+      const weight = srsWeights[w.id] || 3;
+      for (let i = 0; i < weight; i++) weighted.push(w);
+    });
+    currentCard = weighted[Math.floor(Math.random() * weighted.length)];
+    area.innerHTML = `
+      <div class="flashcard-box" onclick="document.getElementById('fc-ans').style.display='block'">
+        <span class="badge">${currentCard.level} • ${currentCard.topic}</span>
+        <div class="fc-word">${currentCard.ru}</div>
+        <div class="fc-translit">${currentCard.tr}</div>
+        <div id="fc-ans" class="fc-meaning" style="display:none;">${currentCard.en}</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-top:14px;">(Tap card to flip)</div>
+      </div>
+      <div class="fc-controls">
+        <button class="secondary-btn" onclick="rateSRS('${currentCard.id}', 5)">Repeat Soon (Hard)</button>
+        <button class="primary-btn" onclick="rateSRS('${currentCard.id}', 3)">Good</button>
+        <button class="primary-btn done" onclick="rateSRS('${currentCard.id}', 1)">I Know It (Easy)</button>
+      </div>
+    `;
+  }
+
+  function rateSRS(id, newWeight) {
+    srsWeights[id] = newWeight;
+    localStorage.setItem('cr_srs', JSON.stringify(srsWeights));
+    initSRS();
+  }
+
+  // 2. SENTENCE BUILDER
+  let builderIdx = 0;
+  let builtWords = [];
+  function initBuilder() {
+    const item = SENTENCE_BUILDERS[builderIdx % SENTENCE_BUILDERS.length];
+    builtWords = [];
+    const shuffled = [...item.ru].sort(() => Math.random() - 0.5);
+    const area = document.getElementById('builder-area');
+    area.innerHTML = `
+      <div style="margin-top:14px;">
+        <span class="badge">Level ${item.level} • Task ${(builderIdx % SENTENCE_BUILDERS.length) + 1} of ${SENTENCE_BUILDERS.length}</span>
+        <p style="font-size:1.08rem;font-weight:600;color:var(--navy);margin:6px 0;">Translate into Russian: "${item.en}"</p>
+        <div id="b-target" class="builder-target"></div>
+        <div id="b-pool" class="builder-pool">
+          ${shuffled.map((w, i) => `<button class="word-chip" id="chip-${i}" onclick="pickWord('${w.replace(/'/g, "\\'")}', ${i})">${w}</button>`).join('')}
+        </div>
+        <div id="b-feedback" style="font-weight:600;margin:10px 0;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="primary-btn" onclick="checkBuilder()">Check Sentence</button>
+          <button class="back-btn" style="margin:0;" onclick="initBuilder()">Reset</button>
+          <button class="secondary-btn" onclick="builderIdx++; initBuilder()">Next Sentence →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function pickWord(word, idx) {
+    const btn = document.getElementById('chip-' + idx);
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.style.opacity = '0.4';
+    builtWords.push(word);
+    document.getElementById('b-target').innerHTML = builtWords.map(w => `<span class="word-chip selected">${w}</span>`).join('');
+  }
+
+  function checkBuilder() {
+    const item = SENTENCE_BUILDERS[builderIdx % SENTENCE_BUILDERS.length];
+    const fb = document.getElementById('b-feedback');
+    if (builtWords.join(' ') === item.ru.join(' ')) {
+      fb.style.color = 'var(--sage)';
+      fb.textContent = '✓ Excellent! Exact match.';
+    } else {
+      fb.style.color = 'var(--terracotta)';
+      fb.textContent = '✗ Not quite. Hint: ' + item.hint;
+    }
+  }
+
+  // 3. INTERACTIVE DIALOGUES
+  function initDialogues() {
+    const area = document.getElementById('dialogue-area');
+    area.innerHTML = CLOZE_DIALOGUES.map((d) => `
+      <div style="margin-top:18px;">
+        <h3 style="color:var(--navy);margin-bottom:10px;">${d.title}</h3>
+        ${d.lines.map((line) => `
+          <div class="dialogue-line">
+            <p><strong>${line.speaker}</strong> ${line.before}
+              <select class="cloze-select" onchange="checkCloze(this, '${line.answer}')">
+                <option value="">...</option>
+                ${line.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+              </select>
+              ${line.after}
+            </p>
+            <div class="ru-meaning">${line.en}</div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  function checkCloze(sel, correct) {
+    sel.classList.remove('ok', 'err');
+    if (!sel.value) return;
+    sel.classList.add(sel.value === correct ? 'ok' : 'err');
+  }
+
+  // 4. VOCABULARY & STUDY DECK
+  function renderVocab() {
+    const q = document.getElementById('vocab-search').value.toLowerCase();
+    const lvl = document.getElementById('vocab-level').value;
+    let filtered = VOCAB_BANK.filter(w => {
+      const matchText = w.ru.toLowerCase().includes(q) || w.en.toLowerCase().includes(q) || w.tr.toLowerCase().includes(q);
+      if (!matchText) return false;
+      if (lvl === 'A1' || lvl === 'A2') return w.level === lvl;
+      if (lvl === 'DECK') return studyDeck.includes(w.id);
+      return true;
+    });
+
+    const list = document.getElementById('vocab-list');
+    if (!filtered.length) {
+      list.innerHTML = `<p style="padding:16px;color:var(--text-muted);">No matching words found.</p>`;
+      return;
+    }
+    list.innerHTML = filtered.map(w => {
+      const saved = studyDeck.includes(w.id);
+      return `
+        <div class="vocab-item">
+          <div>
+            <div class="ru-word">${w.ru} <span style="font-size:0.78rem;color:var(--text-muted);font-weight:normal;">(${w.level} • ${w.topic})</span></div>
+            <div class="ru-translit">${w.tr}</div>
+            <div class="ru-meaning">${w.en}</div>
+          </div>
+          <button class="star-btn ${saved ? 'saved' : ''}" onclick="toggleDeck('${w.id}')">${saved ? '★ In Study Deck' : '☆ Add to Deck'}</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleDeck(id) {
+    if (studyDeck.includes(id)) studyDeck = studyDeck.filter(x => x !== id);
+    else studyDeck.push(id);
+    localStorage.setItem('cr_deck', JSON.stringify(studyDeck));
+    renderVocab();
+  }
+
+  // 5. PLACEMENT LEVEL CHECK
+  let placementAnswers = {};
+  function renderPlacement() {
+    placementAnswers = {};
+    const area = document.getElementById('placement-area');
+    area.innerHTML = PLACEMENT_TEST.map((item, idx) => `
+      <div class="quiz-q">
+        <div class="quiz-q-title">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, oIdx) => `
+            <button class="quiz-opt" id="pl-${idx}-${oIdx}" onclick="selectPlacement(${idx}, ${oIdx})">${opt}</button>
+          `).join('')}
+        </div>
+      </div>
+    `).join('') + `<button class="primary-btn" onclick="scorePlacement()">See My Level & Recommendation</button><div id="placement-result" style="margin-top:16px;"></div>`;
+  }
+
+  function selectPlacement(qIdx, oIdx) {
+    placementAnswers[qIdx] = oIdx;
+    PLACEMENT_TEST[qIdx].options.forEach((_, i) => {
+      const b = document.getElementById(`pl-${qIdx}-${i}`);
+      b.style.borderColor = (i === oIdx) ? 'var(--navy)' : 'var(--border)';
+      b.style.background = (i === oIdx) ? 'var(--bg-soft)' : 'var(--bg-main)';
+    });
+  }
+
+  function scorePlacement() {
+    let score = 0;
+    PLACEMENT_TEST.forEach((item, idx) => {
+      if (placementAnswers[idx] === item.correct) score += item.points;
+    });
+    let verdict = '';
+    if (score <= 5) {
+      verdict = `<strong>Your Result: Level A1 (Beginner)</strong> — Start right from <strong>Lesson 1 (The Cyrillic Alphabet)</strong> to build a rock-solid foundation.`;
+    } else if (score <= 11) {
+      verdict = `<strong>Your Result: Level A2 (Elementary)</strong> — You know the basics! Jump straight to <strong>Lesson 19 (The Genitive Case)</strong> to master cases, verb aspects, and motion verbs.`;
+    } else {
+      verdict = `<strong>Your Result: Strong A2 / Ready for Intermediate (B1–C2)</strong> — You already command the core grammar! Book a 1-on-1 diagnostic session with Ruslan to advance into B1–C2 fluency and literature.`;
+    }
+    document.getElementById('placement-result').innerHTML = `<div class="ru-box"><p>${verdict}</p><button class="secondary-btn" style="margin-top:10px;" onclick="switchTab('tutor', document.querySelectorAll('.nav-btn')[4])">Book 1-on-1 Lesson with Ruslan</button></div>`;
+  }
+
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text);
+    const old = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = old, 1500);
+  }
+
+  // Initialize App
+  renderCurriculum();
+</script>
+</body>
+</html>
