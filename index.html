@@ -28,6 +28,16 @@
       <button class="nav-btn" onclick="switchTab('levelcheck', this)">Level Check</button>
       <button class="nav-btn" onclick="switchTab('tutor', this)">1-on-1 Tutor</button>
     </nav>
+ <select id="lang-switcher" aria-label="Language" onchange="setLanguage(this.value)" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-soft);color:var(--navy);font-weight:600;font-size:0.88rem;cursor:pointer;">
+   <option value="en">🌐 EN</option>
+   <option value="es">🇪🇸 ES</option>
+   <option value="pt">🇧🇷 PT</option>
+   <option value="tr">🇹🇷 TR</option>
+   <option value="fr">🇫🇷 FR</option>
+   <option value="de">🇩🇪 DE</option>
+   <option value="ar">🇸🇦 AR</option>
+   <option value="zh">🇨🇳 ZH</option>
+ </select>
   </div>
 </header>
 
@@ -171,6 +181,7 @@
 <script src="data-a1.js"></script>
 <script src="data-a2.js"></script>
 <script src="trainers-data.js"></script>
+<script src="i18n.js"></script>
 <script>
   const ALL_LESSONS = [...LESSONS_A1, ...LESSONS_A2];
   let completedLessons = JSON.parse(localStorage.getItem('cr_completed') || '[]');
