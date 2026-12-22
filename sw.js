@@ -1,4 +1,4 @@
-const CACHE_NAME = 'clear-russian-a1-a2-v1';
+const CACHE_NAME = 'clear-russian-a1-a2-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
