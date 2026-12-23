@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ruslanhammer9-sys.github.io/clear-russian-a1-a2/sitemap.xml
