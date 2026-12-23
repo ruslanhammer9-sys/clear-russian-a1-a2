@@ -8,6 +8,17 @@
   <meta name="keywords" content="learn Russian online free, Russian A1 A2 course, Russian grammar tables, Russian stress marks, Russian flashcards SRS, Russian tutor, Русский как иностранный">
   <meta name="author" content="Ruslan">
   <link rel="canonical" href="https://github.io">
+  
+  <!-- Мультиязычные связи для Google и Bing -->
+  <link rel="alternate" hreflang="x-default" href="https://github.io">
+  <link rel="alternate" hreflang="en" href="https://github.io">
+  <link rel="alternate" hreflang="es" href="https://github.io">
+  <link rel="alternate" hreflang="pt" href="https://github.io">
+  <link rel="alternate" hreflang="tr" href="https://github.io">
+  <link rel="alternate" hreflang="fr" href="https://github.io">
+  <link rel="alternate" hreflang="de" href="https://github.io">
+  <link rel="alternate" hreflang="ar" href="https://github.io">
+  <link rel="alternate" hreflang="zh" href="https://github.io">
 
   <!-- Open Graph (красивая карточка в WhatsApp, Facebook, LinkedIn) -->
   <meta property="og:type" content="website">
@@ -584,6 +595,19 @@
     btn.textContent = 'Copied!';
     setTimeout(() => btn.textContent = old, 1500);
   }
+
+     // Поддержка прямых ссылок с параметром языка (?lang=es, ?lang=ar и т.д.) для SEO и мессенджеров
+  (function applyUrlLanguage() {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get('lang');
+    const supported = ['en', 'es', 'pt', 'tr', 'fr', 'de', 'ar', 'zh'];
+    if (urlLang && supported.includes(urlLang)) {
+      const langBtn = document.querySelector(`[data-lang="${urlLang}"], [onclick*="'${urlLang}'"], [onclick*='"${urlLang}"']`);
+      if (langBtn) {
+        langBtn.click();
+      }
+    }
+  })();
 
   // Initialize App
   renderCurriculum();
