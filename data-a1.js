@@ -712,8 +712,7 @@ const LESSONS_A1 = [
       { q: "How do you say 'at the airport' (аэропо́рт) in Russian?", options: ["в аэропо́рте", "в аэропорту́", "на аэропорту́"], correct: 1, explain: "«Аэропо́рт» belongs to the group of masculine nouns taking a stressed -у́ for location: в аэропорту́." }
     ]
   },
-
-    {
+  {
     id: 15,
     level: "A1",
     module: "Module 3: City Life, Shopping & First Cases",
