@@ -428,7 +428,7 @@ body {
   flex-shrink: 0;
 }
 
-/* === МОБИЛЬНАЯ АДАПТАЦИЯ (СМАРТФОНЫ И ПЛАНШЕТЫ) === */
+/* === АДАПТАЦИЯ ПОД СМАРТФОНЫ === */
 html, body {
   max-width: 100%;
   overflow-x: hidden;
@@ -437,39 +437,43 @@ html, body {
 img {
   max-width: 100% !important;
   height: auto !important;
-  display: block;
+  border-radius: var(--radius);
 }
 
 @media (max-width: 768px) {
-  /* Уменьшаем лишние отступы по краям экрана */
-  body, .container, main, section {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
+  /* На телефоне отключаем прилипание шапки, чтобы она не закрывала экран */
+  .topbar {
+    position: static !important;
+    padding: 12px 14px !important;
   }
 
-  /* Делаем все кнопки крупными и удобными для пальца */
-  button, .nav-btn, .primary-btn, .secondary-btn, .lang-btn {
+  .topbar-inner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  /* Навигация и языковые кнопки — удобные для пальца, в аккуратной сетке */
+  .topbar button,
+  .nav-btn,
+  .primary-btn,
+  .secondary-btn {
     min-height: 44px !important;
     padding: 10px 14px !important;
-    font-size: 16px !important;
-    line-height: 1.3 !important;
-    margin: 4px 2px !important;
+    font-size: 15px !important;
+    border-radius: 10px !important;
   }
 
-  /* Упорядочиваем верхнюю навигацию в аккуратную сетку 2 колонки */
-  nav, .nav-tabs, .header-nav {
+  /* Выравниваем группы кнопок в шапке */
+  .topbar nav,
+  .topbar-inner > div {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 6px !important;
     justify-content: center !important;
+    gap: 6px !important;
   }
 
-  nav button, .nav-btn {
-    flex: 1 1 45% !important;
-    text-align: center !important;
-  }
-
-  /* Делаем таблицы прокручиваемыми внутри себя, чтобы они не ломали ширину экрана */
+  /* Таблицы прокручиваются внутри себя, не ломая ширину экрана */
   table {
     display: block !important;
     width: 100% !important;
