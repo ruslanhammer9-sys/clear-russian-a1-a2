@@ -1,4 +1,4 @@
-const CACHE_NAME = 'clear-russian-a1-a2-v10';
+const CACHE_NAME = 'clear-russian-a1-a2-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const CORE_ASSETS = [
   './lang-de.js',
   './lang-ar.js',
   './lang-zh.js'
+  './lang-vi.js'
 ];
 
 self.addEventListener('install', (event) => {
