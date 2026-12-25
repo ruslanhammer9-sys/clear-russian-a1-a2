@@ -605,15 +605,17 @@
     setTimeout(() => btn.textContent = old, 1500);
   }
 
-     // Поддержка прямых ссылок с параметром языка (?lang=es, ?lang=ar и т.д.) для SEO и мессенджеров
+       // Поддержка прямых ссылок с параметром языка (?lang=es, ?lang=ar, ?lang=vi и т.д.)
   (function applyUrlLanguage() {
     const params = new URLSearchParams(window.location.search);
     const urlLang = params.get('lang');
     const supported = ['en', 'es', 'pt', 'tr', 'fr', 'de', 'ar', 'zh', 'vi'];
     if (urlLang && supported.includes(urlLang)) {
-      const langBtn = document.querySelector(`[data-lang="${urlLang}"], [onclick*="'${urlLang}'"], [onclick*='"${urlLang}"']`);
-      if (langBtn) {
-        langBtn.click();
+      localStorage.setItem('cr_lang', urlLang);
+      const sel = document.getElementById('lang-switcher');
+      if (sel) sel.value = urlLang;
+      if (typeof setLanguage === 'function') {
+        setLanguage(urlLang);
       }
     }
   })();
