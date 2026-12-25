@@ -604,7 +604,7 @@
   (function applyUrlLanguage() {
     const params = new URLSearchParams(window.location.search);
     const urlLang = params.get('lang');
-    const supported = ['en', 'es', 'pt', 'tr', 'fr', 'de', 'ar', 'zh'];
+    const supported = ['en', 'es', 'pt', 'tr', 'fr', 'de', 'ar', 'zh', 'vi'];
     if (urlLang && supported.includes(urlLang)) {
       const langBtn = document.querySelector(`[data-lang="${urlLang}"], [onclick*="'${urlLang}'"], [onclick*='"${urlLang}"']`);
       if (langBtn) {
